@@ -840,29 +840,29 @@ footer strong { color: var(--ink-2); font-weight: 600; }
   }
 
   /* ---------- Neckar ----------
-     Fixpunkt: 5 cm über dem niedrigsten Wasserstand (NW) sind 2,60 m
-     Abladetiefe möglich, also Zuschlag = 260 − (NW + 5). Von dort wird
+     Fixpunkt: 10 cm über dem niedrigsten Wasserstand (NW) sind 2,60 m
+     Abladetiefe möglich, also Zuschlag = 260 − (NW + 10). Von dort wird
      zentimetergenau mit dem Pegel gerechnet, höchstens bis 2,80 m – tiefer
      wird auf dem Neckar nicht geladen.
-     Gundelsheim NW 208 → + 47, Rockenau SKA NW 203 → + 52, Heidelberg NW 199 → + 56.
+     Gundelsheim NW 208 → + 42, Rockenau SKA NW 203 → + 47, Heidelberg NW 199 → + 51.
      Für Rockenau Schleuse UP ist kein NW hinterlegt. Der Pegel zeigt bei
      niedrigem Wasser rund 3 cm mehr als Rockenau SKA (30-Tage-Vergleich,
-     November 2026), daher NW geschätzt 206 → + 49.
+     November 2026), daher NW geschätzt 206 → + 44.
      kenn: amtliche Kennwerte laut PEGELONLINE (NW und MW 2010–2020,
      HSW = höchster schiffbarer Wasserstand), soweit dort hinterlegt. */
   var NECKAR_MAX_CM = 280;
   var NECKAR_PEGEL = [
     { id: "GUNDELSHEIM_UP", station: "fc1072e4-61d4-4e89-bc70-c7e8860fd208",
-      name: "Gundelsheim UP", river: "Neckar", offsetCm: 47,
+      name: "Gundelsheim UP", river: "Neckar", offsetCm: 42,
       kenn: { nw: 208, mw: 234, hsw: 380 } },
     { id: "ROCKENAU_SCHLEUSE_UP", station: "5ab4f00f-24bd-4695-96b0-d013dc723c9c",
-      name: "Rockenau Schleuse UP", river: "Neckar", offsetCm: 49,
+      name: "Rockenau Schleuse UP", river: "Neckar", offsetCm: 44,
       kenn: { hsw: 395 } },
     { id: "ROCKENAU_SKA", station: "4c00a166-7d6d-48d7-b4dc-673b96b4041e",
-      name: "Rockenau SKA", river: "Neckar", offsetCm: 52,
+      name: "Rockenau SKA", river: "Neckar", offsetCm: 47,
       kenn: { nw: 203, mw: 237 } },
     { id: "HEIDELBERG_UP", station: "827b2685-47ec-44df-a90f-980f5e0c1591",
-      name: "Heidelberg UP", river: "Neckar", offsetCm: 56,
+      name: "Heidelberg UP", river: "Neckar", offsetCm: 51,
       kenn: { nw: 199, mw: 220, hsw: 260 } }
   ];
 
@@ -1030,7 +1030,7 @@ footer strong { color: var(--ink-2); font-weight: 600; }
     document.getElementById("pegel-note").textContent =
       "Abladetiefe = Pegel " +
       items.map(function (g) { return g.name + " " + offsetLabel(g); }).join(" · ") +
-      (neckar ? " · 2,60\u00a0m bei NW\u00a0+\u00a05\u00a0cm · höchstens " + fmtM(NECKAR_MAX_CM) + "\u00a0m" : "");
+      (neckar ? " · 2,60\u00a0m bei NW\u00a0+\u00a010\u00a0cm · höchstens " + fmtM(NECKAR_MAX_CM) + "\u00a0m" : "");
 
     var leg = document.getElementById("pegel-legende");
     leg.textContent = "";

@@ -1,89 +1,89 @@
 {
  "gauges": {
-  "updatedAt": "2026-11-28T13:16+01:00",
+  "updatedAt": "2026-11-29T13:31+01:00",
   "placeholder": false,
   "items": [
    {
     "id": "MAXAU",
     "name": "Maxau",
     "river": "Rhein",
-    "value": 461,
-    "ts": "2026-11-28T05:00:00+01:00",
+    "value": 436,
+    "ts": "2026-11-29T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 492 → 461 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 461 → 436 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "SPEYER",
     "name": "Speyer",
     "river": "Rhein",
-    "value": 331,
-    "ts": "2026-11-28T05:00:00+01:00",
+    "value": 314,
+    "ts": "2026-11-29T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 351 → 331 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 331 → 314 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "MANNHEIM",
     "name": "Mannheim",
     "river": "Rhein",
-    "value": 253,
-    "ts": "2026-11-28T05:00:00+01:00",
+    "value": 233,
+    "ts": "2026-11-29T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 272 → 253 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 253 → 233 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "WORMS",
     "name": "Worms",
     "river": "Rhein",
-    "value": 159,
-    "ts": "2026-11-28T05:00:00+01:00",
+    "value": 139,
+    "ts": "2026-11-29T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 176 → 159 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 159 → 139 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "MAINZ",
     "name": "Mainz",
     "river": "Rhein",
-    "value": 268,
-    "ts": "2026-11-28T05:00:00+01:00",
+    "value": 249,
+    "ts": "2026-11-29T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 284 → 268 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 268 → 249 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "OESTRICH",
     "name": "Oestrich",
     "river": "Rhein",
-    "value": 168,
-    "ts": "2026-11-28T05:00:00+01:00",
+    "value": 154,
+    "ts": "2026-11-29T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 182 → 168 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 168 → 154 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "KAUB",
     "name": "Kaub",
     "river": "Rhein",
-    "value": 182,
-    "ts": "2026-11-28T05:00:00+01:00",
+    "value": 163,
+    "ts": "2026-11-29T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 204 → 182 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 182 → 163 cm seit gestern",
     "placeholder": false
    }
   ]
  },
  "rain": {
-  "updatedAt": "2026-11-28T13:16+01:00",
+  "updatedAt": "2026-11-29T13:31+01:00",
   "placeholder": false,
   "areas": [
    {
@@ -91,47 +91,47 @@
     "mm": [
      0,
      0,
-     3,
      0,
      0,
-     8,
+     0,
+     0,
      0
     ]
    },
    {
     "name": "Schwarzwald, Hochlagen",
     "mm": [
+     1,
+     1,
+     0,
      0,
      2,
      0,
-     0,
-     0,
-     3,
      0
     ]
    },
    {
     "name": "Oberrhein / Pfalz",
     "mm": [
+     3,
      0,
      0,
      0,
+     2,
      0,
-     1,
-     4,
      0
     ]
    }
   ]
  },
  "diesel": {
-  "updatedAt": "2026-11-28T13:16+01:00",
+  "updatedAt": "2026-11-29T13:31+01:00",
   "placeholder": false,
-  "estimate": 108.8,
-  "low": 101,
-  "high": 116,
+  "estimate": 107.5,
+  "low": 100,
+  "high": 115,
   "marketDate": "2026-11-27",
-  "heizoelUsdGal": 3.7145,
+  "heizoelUsdGal": 3.6752,
   "eurUsd": 1.0972,
   "history": [
    {
@@ -312,7 +312,7 @@
    },
    {
     "d": "2026-11-27",
-    "v": 108.8
+    "v": 107.5
    }
   ],
   "model": {

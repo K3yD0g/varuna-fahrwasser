@@ -1,89 +1,89 @@
 {
  "gauges": {
-  "updatedAt": "2026-11-29T13:31+01:00",
+  "updatedAt": "2026-11-30T15:21+01:00",
   "placeholder": false,
   "items": [
    {
     "id": "MAXAU",
     "name": "Maxau",
     "river": "Rhein",
-    "value": 436,
-    "ts": "2026-11-29T05:00:00+01:00",
+    "value": 422,
+    "ts": "2026-11-30T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 461 → 436 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 436 → 422 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "SPEYER",
     "name": "Speyer",
     "river": "Rhein",
-    "value": 314,
-    "ts": "2026-11-29T05:00:00+01:00",
+    "value": 286,
+    "ts": "2026-11-30T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 331 → 314 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 314 → 286 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "MANNHEIM",
     "name": "Mannheim",
     "river": "Rhein",
-    "value": 233,
-    "ts": "2026-11-29T05:00:00+01:00",
+    "value": 207,
+    "ts": "2026-11-30T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 253 → 233 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 233 → 207 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "WORMS",
     "name": "Worms",
     "river": "Rhein",
-    "value": 139,
-    "ts": "2026-11-29T05:00:00+01:00",
+    "value": 116,
+    "ts": "2026-11-30T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 159 → 139 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 139 → 116 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "MAINZ",
     "name": "Mainz",
     "river": "Rhein",
-    "value": 249,
-    "ts": "2026-11-29T05:00:00+01:00",
+    "value": 233,
+    "ts": "2026-11-30T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 268 → 249 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 249 → 233 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "OESTRICH",
     "name": "Oestrich",
     "river": "Rhein",
-    "value": 154,
-    "ts": "2026-11-29T05:00:00+01:00",
+    "value": 141,
+    "ts": "2026-11-30T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 168 → 154 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 154 → 141 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "KAUB",
     "name": "Kaub",
     "river": "Rhein",
-    "value": 163,
-    "ts": "2026-11-29T05:00:00+01:00",
+    "value": 146,
+    "ts": "2026-11-30T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 182 → 163 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 163 → 146 cm seit gestern",
     "placeholder": false
    }
   ]
  },
  "rain": {
-  "updatedAt": "2026-11-29T13:31+01:00",
+  "updatedAt": "2026-11-30T15:21+01:00",
   "placeholder": false,
   "areas": [
    {
@@ -101,11 +101,11 @@
    {
     "name": "Schwarzwald, Hochlagen",
     "mm": [
-     1,
-     1,
      0,
      0,
-     2,
+     0,
+     1,
+     0,
      0,
      0
     ]
@@ -113,11 +113,11 @@
    {
     "name": "Oberrhein / Pfalz",
     "mm": [
-     3,
      0,
      0,
      0,
-     2,
+     6,
+     0,
      0,
      0
     ]
@@ -125,19 +125,15 @@
   ]
  },
  "diesel": {
-  "updatedAt": "2026-11-29T13:31+01:00",
+  "updatedAt": "2026-11-30T15:21+01:00",
   "placeholder": false,
-  "estimate": 107.5,
-  "low": 100,
-  "high": 115,
-  "marketDate": "2026-11-27",
-  "heizoelUsdGal": 3.6752,
-  "eurUsd": 1.0972,
+  "estimate": 109.0,
+  "low": 101,
+  "high": 117,
+  "marketDate": "2026-11-30",
+  "heizoelUsdGal": 3.694,
+  "eurUsd": 1.0892,
   "history": [
-   {
-    "d": "2026-09-25",
-    "v": 134.9
-   },
    {
     "d": "2026-09-28",
     "v": 137.1
@@ -312,7 +308,11 @@
    },
    {
     "d": "2026-11-27",
-    "v": 107.5
+    "v": 108.8
+   },
+   {
+    "d": "2026-11-30",
+    "v": 109.0
    }
   ],
   "model": {

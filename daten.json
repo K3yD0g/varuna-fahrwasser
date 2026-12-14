@@ -1,143 +1,139 @@
 {
  "gauges": {
-  "updatedAt": "2026-12-13T19:22+01:00",
+  "updatedAt": "2026-12-14T20:58+01:00",
   "placeholder": false,
   "items": [
    {
     "id": "MAXAU",
     "name": "Maxau",
     "river": "Rhein",
-    "value": 516,
-    "ts": "2026-12-13T05:00:00+01:00",
+    "value": 489,
+    "ts": "2026-12-14T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 564 → 516 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 516 → 489 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "SPEYER",
     "name": "Speyer",
     "river": "Rhein",
-    "value": 404,
-    "ts": "2026-12-13T05:00:00+01:00",
+    "value": 361,
+    "ts": "2026-12-14T05:00:00+01:00",
     "state": "normal",
-    "trend": "rising",
-    "trendNote": "5-Uhr-Werte: 366 → 404 cm seit gestern",
+    "trend": "falling",
+    "trendNote": "5-Uhr-Werte: 404 → 361 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "MANNHEIM",
     "name": "Mannheim",
     "river": "Rhein",
-    "value": 334,
-    "ts": "2026-12-13T05:00:00+01:00",
+    "value": 298,
+    "ts": "2026-12-14T05:00:00+01:00",
     "state": "normal",
-    "trend": "rising",
-    "trendNote": "5-Uhr-Werte: 254 → 334 cm seit gestern",
+    "trend": "falling",
+    "trendNote": "5-Uhr-Werte: 334 → 298 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "WORMS",
     "name": "Worms",
     "river": "Rhein",
-    "value": 231,
-    "ts": "2026-12-13T05:00:00+01:00",
+    "value": 204,
+    "ts": "2026-12-14T05:00:00+01:00",
     "state": "normal",
-    "trend": "rising",
-    "trendNote": "5-Uhr-Werte: 143 → 231 cm seit gestern",
+    "trend": "falling",
+    "trendNote": "5-Uhr-Werte: 231 → 204 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "MAINZ",
     "name": "Mainz",
     "river": "Rhein",
-    "value": 302,
-    "ts": "2026-12-13T05:00:00+01:00",
+    "value": 316,
+    "ts": "2026-12-14T05:00:00+01:00",
     "state": "normal",
     "trend": "rising",
-    "trendNote": "5-Uhr-Werte: 224 → 302 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 302 → 316 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "OESTRICH",
     "name": "Oestrich",
     "river": "Rhein",
-    "value": 185,
-    "ts": "2026-12-13T05:00:00+01:00",
+    "value": 208,
+    "ts": "2026-12-14T05:00:00+01:00",
     "state": "normal",
     "trend": "rising",
-    "trendNote": "5-Uhr-Werte: 126 → 185 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 185 → 208 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "KAUB",
     "name": "Kaub",
     "river": "Rhein",
-    "value": 184,
-    "ts": "2026-12-13T05:00:00+01:00",
+    "value": 234,
+    "ts": "2026-12-14T05:00:00+01:00",
     "state": "normal",
     "trend": "rising",
-    "trendNote": "5-Uhr-Werte: 120 → 184 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 184 → 234 cm seit gestern",
     "placeholder": false
    }
   ]
  },
  "rain": {
-  "updatedAt": "2026-12-13T19:22+01:00",
+  "updatedAt": "2026-12-14T20:58+01:00",
   "placeholder": false,
   "areas": [
    {
     "name": "Alpenrheintal / Vorarlberg",
     "mm": [
-     6,
+     0,
+     0,
+     0,
+     0,
      2,
      0,
-     0,
-     0,
-     1,
-     4
+     5
     ]
    },
    {
     "name": "Schwarzwald, Hochlagen",
     "mm": [
-     3,
      0,
      0,
      0,
      0,
-     16,
-     14
+     2,
+     7,
+     3
     ]
    },
    {
     "name": "Oberrhein / Pfalz",
     "mm": [
      0,
+     0,
+     0,
+     0,
      1,
-     0,
-     0,
-     0,
-     6,
-     5
+     3,
+     1
     ]
    }
   ]
  },
  "diesel": {
-  "updatedAt": "2026-12-13T19:22+01:00",
+  "updatedAt": "2026-12-14T20:58+01:00",
   "placeholder": false,
-  "estimate": 94.8,
-  "low": 87,
-  "high": 102,
-  "marketDate": "2026-12-11",
-  "heizoelUsdGal": 3.2193,
-  "eurUsd": 1.0762,
+  "estimate": 93.2,
+  "low": 86,
+  "high": 101,
+  "marketDate": "2026-12-14",
+  "heizoelUsdGal": 3.1663,
+  "eurUsd": 1.0745,
   "history": [
-   {
-    "d": "2026-10-09",
-    "v": 138.7
-   },
    {
     "d": "2026-10-12",
     "v": 138.4
@@ -313,6 +309,10 @@
    {
     "d": "2026-12-11",
     "v": 94.8
+   },
+   {
+    "d": "2026-12-14",
+    "v": 93.2
    }
   ],
   "model": {

@@ -274,6 +274,90 @@ h1 {
 .kw-mw { color: var(--kw-mw); }
 .kw-hsw { color: var(--kw-hsw); }
 .panel-head .note.legende { font-family: var(--f-mono); font-size: 11px; padding-top: 0; }
+
+/* ---- Eichschein-Rechner (dritter Reiter) ---- */
+#eich { display: none; padding: 20px 22px 24px; }
+.eich-an #eich { display: block; }
+.eich-an #pegel-badge, .eich-an #werte-umschalter, .eich-an #pegel-note,
+.eich-an #pegel-legende, .eich-an .gauge-head, .eich-an #gauges { display: none; }
+.eich-eingabe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.eich-eingabe label {
+  flex-basis: 100%;
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.eich-feld {
+  display: inline-flex; align-items: stretch;
+  border: 1px solid var(--accent); border-radius: 3px; overflow: hidden;
+  background: var(--panel);
+}
+.eich-feld button {
+  width: 52px; border: 0; background: transparent; color: var(--accent);
+  font-family: var(--f-mono); font-size: 24px; font-weight: 600; cursor: pointer;
+  transition: background .12s ease;
+}
+.eich-feld button:hover { background: var(--calm-soft); }
+.eich-feld button:focus-visible, .eich-feld input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.eich-wert {
+  display: inline-flex; align-items: baseline;
+  border-left: 1px solid var(--accent); border-right: 1px solid var(--accent);
+  padding: 4px 12px 4px 8px;
+}
+.eich-feld input {
+  width: 3.4em; border: 0; background: transparent; color: var(--accent);
+  font-family: var(--f-mono); font-variant-numeric: tabular-nums;
+  font-size: 36px; font-weight: 600; line-height: 1.2; text-align: right; padding: 0;
+}
+.eich-einheit { font-family: var(--f-mono); font-size: 14px; color: var(--ink-3); margin-left: 4px; }
+#eich.ungueltig .eich-feld { border-color: var(--signal); }
+#eich.ungueltig .eich-karten, #eich.ungueltig .eich-summe, #eich.ungueltig .eich-tab-wrap { opacity: .35; }
+.eich-moeglich { font-size: 14px; color: var(--ink-2); line-height: 1.5; flex: 1 1 260px; }
+.eich-moeglich b { color: var(--ink); font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.eich-moeglich .warn { color: var(--signal); font-weight: 600; }
+.eich-moeglich button {
+  margin-left: 8px; padding: 2px 9px; border: 1px solid var(--accent); border-radius: 3px;
+  background: transparent; color: var(--accent); cursor: pointer;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em;
+}
+.eich-moeglich button:hover { background: var(--calm-soft); }
+.eich-karten { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.eich-karte {
+  background: var(--panel-2); border: 1px solid var(--line-soft);
+  border-left: 4px solid var(--c); border-radius: 3px; padding: 14px 16px 16px;
+}
+.eich-karte.varuna { --c: var(--ladung); }
+.eich-karte.sl { --c: var(--sl); }
+.eich-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.eich-kopf b { font-family: var(--f-display); font-size: 18px; font-weight: 600; }
+.eich-kopf span { font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.eich-zahl {
+  margin-top: 8px; color: var(--c);
+  font-family: var(--f-mono); font-variant-numeric: tabular-nums;
+  font-size: 44px; font-weight: 600; line-height: 1.05; white-space: nowrap;
+}
+.eich-zahl small { font-size: 15px; font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+.eich-genau { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.eich-balken { margin-top: 14px; height: 12px; border-radius: 6px; background: var(--line-soft); overflow: hidden; }
+.eich-fuell { height: 100%; background: var(--c); border-radius: 6px 0 0 6px; }
+.eich-skala { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); }
+.eich-skala .mitte { color: var(--c); font-weight: 600; }
+.eich-details { display: flex; gap: 8px 26px; flex-wrap: wrap; margin: 12px 0 0; }
+.eich-details div { display: flex; flex-direction: column; gap: 1px; }
+.eich-details dt { font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.eich-details dd { margin: 0; font-family: var(--f-mono); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.eich-hinweis { margin-top: 10px; font-size: 13px; color: var(--signal); }
+.eich-summe { margin-top: 14px; font-family: var(--f-mono); font-size: 14px; color: var(--ink-2); text-align: right; }
+.eich-summe b { color: var(--ink); font-size: 20px; font-variant-numeric: tabular-nums; margin-left: 8px; }
+.eich-tab-wrap { margin-top: 22px; }
+.eich-tab-wrap p { margin: 0 0 6px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.eich-tabelle { width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.eich-tabelle th { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); color: var(--ink-3); }
+.eich-tabelle th:first-child, .eich-tabelle td:first-child { text-align: left; }
+.eich-tabelle th.k-varuna { color: var(--ladung); }
+.eich-tabelle th.k-sl { color: var(--sl); }
+.eich-tabelle td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--line-soft); color: var(--ink-2); }
+.eich-tabelle tr.hier td { background: var(--panel-2); color: var(--ink); font-weight: 600; }
+.eich-tabelle tr.hier td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
 .panel-head .note.legende span + span::before { content: " · "; color: var(--ink-3); }
 .badge.sample { color: var(--signal); background: var(--signal-soft); border-color: transparent; }
 
@@ -610,6 +694,12 @@ footer strong { color: var(--ink-2); font-weight: 600; }
   .diesel-zahl { font-size: 32px; }
   .gauge, .gauge-head { grid-template-columns: 1fr 70px 92px; gap: 4px 10px; }
   .gauge-name { grid-row: 1 / span 2; align-self: start; }
+  #eich { padding: 16px 16px 20px; }
+  .eich-karten { grid-template-columns: 1fr; }
+  .eich-feld input { font-size: 30px; }
+  .eich-zahl { font-size: 38px; }
+  .eich-tabelle { font-size: 12px; }
+  .eich-tabelle th, .eich-tabelle td { padding-inline: 6px; }
   .verdict { padding: 14px 16px 16px; }
   .verdict-zeile { gap: 8px 20px; }
   .verdict-feld-name { flex-basis: 100%; }
@@ -671,15 +761,16 @@ footer strong { color: var(--ink-2); font-weight: 600; }
     </div>
   </section>
 
-  <section class="panel" aria-labelledby="h-pegel">
+  <section class="panel" id="pegel-panel" aria-labelledby="h-pegel">
     <div class="panel-head">
       <h3 id="h-pegel">Pegel</h3>
       <span class="badge live" id="pegel-badge">Live</span>
       <div class="umschalter fluss" role="group" aria-label="Welcher Fluss">
         <button type="button" id="btn-rhein" aria-pressed="true">Rhein</button>
         <button type="button" id="btn-neckar" aria-pressed="false">Neckar</button>
+        <button type="button" id="btn-eich" aria-pressed="false">Eichschein</button>
       </div>
-      <div class="umschalter" role="group" aria-label="Welche Pegelwerte anzeigen">
+      <div class="umschalter" id="werte-umschalter" role="group" aria-label="Welche Pegelwerte anzeigen">
         <button type="button" id="btn-5uhr" aria-pressed="false">5-Uhr-Wert</button>
         <button type="button" id="btn-aktuell" aria-pressed="true">Aktuell</button>
       </div>
@@ -690,6 +781,23 @@ footer strong { color: var(--ink-2); font-weight: 600; }
       <span>Pegelstelle</span><span class="kopf-pegel">Pegel</span><span><b class="kopf-ablade">Abladetiefe</b> / <b class="kopf-ladung">Ladung</b><span id="kopf-sl"> / <b class="kopf-sl">SL</b></span></span>
     </div>
     <div id="gauges"></div>
+    <div id="eich">
+      <div class="eich-eingabe">
+        <label for="eich-tief">Tiefgang eingeben</label>
+        <div class="eich-feld">
+          <button type="button" id="eich-minus" aria-label="1 cm weniger">&minus;</button>
+          <span class="eich-wert"><input id="eich-tief" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="eich-moeglich"><span class="eich-einheit">m</span></span>
+          <button type="button" id="eich-plus" aria-label="1 cm mehr">+</button>
+        </div>
+        <div class="eich-moeglich" id="eich-moeglich"></div>
+      </div>
+      <div class="eich-karten" id="eich-karten" aria-live="polite"></div>
+      <div class="eich-summe" id="eich-summe"></div>
+      <div class="eich-tab-wrap">
+        <p>Auszug aus den Eichscheinen &middot; Tonnen ab Leerebene</p>
+        <table class="eich-tabelle" id="eich-tabelle"></table>
+      </div>
+    </div>
   </section>
 
   <section class="panel" aria-labelledby="h-regen">
@@ -869,6 +977,11 @@ footer strong { color: var(--ink-2); font-weight: 600; }
   /* Welcher Fluss gerade angezeigt wird, und je Fluss der 5-Uhr-Stand
      und der zuletzt geholte Momentanstand. */
   var FLUSS = "RHEIN";
+  var ANSICHT = "PEGEL";        // "PEGEL" (Rhein oder Neckar) oder "EICH" (Eichschein-Rechner)
+  var ENGSTER = null;           // was laut engstem Pegel möglich ist
+  var EICH_CM = null;           // eingegebener Tiefgang in cm
+  var EICH_SELBST = false;      // true, sobald von Hand eingegeben
+  var EICH_UNGUELTIG = false;
   var STAENDE = {
     RHEIN: null,
     NECKAR: { updatedAt: null, placeholder: false, items: NECKAR_PEGEL.map(function (p) {
@@ -1075,6 +1188,8 @@ footer strong { color: var(--ink-2); font-weight: 600; }
         wertSetzen(id, "–");
       });
       document.getElementById("verdict-tief-label").textContent = "Tiefgang";
+      ENGSTER = null;
+      eichRendern();
       return;
     }
     var cm = abladungCm(g);
@@ -1086,6 +1201,9 @@ footer strong { color: var(--ink-2); font-weight: 600; }
     wertSetzen("verdict-sl", fmtT(tonnenSL(cm)), "t");
     document.getElementById("verdict-tief-label").textContent =
       voll ? (neckar ? "Tiefgang · Neckar-Max." : "Tiefgang · voll") : "Tiefgang";
+
+    ENGSTER = { name: g.name, fluss: neckar ? "Neckar" : "Rhein", cm: Math.min(cm, maxCm), live: istLive };
+    eichRendern();
   }
 
   /* ---------- rain ---------- */
@@ -1185,8 +1303,12 @@ footer strong { color: var(--ink-2); font-weight: 600; }
   function knoepfeSetzen() {
     document.getElementById("btn-5uhr").setAttribute("aria-pressed", LIVE ? "false" : "true");
     document.getElementById("btn-aktuell").setAttribute("aria-pressed", LIVE ? "true" : "false");
-    document.getElementById("btn-rhein").setAttribute("aria-pressed", FLUSS === "RHEIN" ? "true" : "false");
-    document.getElementById("btn-neckar").setAttribute("aria-pressed", FLUSS === "NECKAR" ? "true" : "false");
+    var pegel = ANSICHT === "PEGEL";
+    document.getElementById("btn-rhein").setAttribute("aria-pressed", pegel && FLUSS === "RHEIN" ? "true" : "false");
+    document.getElementById("btn-neckar").setAttribute("aria-pressed", pegel && FLUSS === "NECKAR" ? "true" : "false");
+    document.getElementById("btn-eich").setAttribute("aria-pressed", pegel ? "false" : "true");
+    document.getElementById("pegel-panel").classList.toggle("eich-an", !pegel);
+    document.getElementById("h-pegel").textContent = pegel ? "Pegel" : "Eichschein";
   }
 
   function fuenfUhrZeigen() {
@@ -1256,9 +1378,7 @@ footer strong { color: var(--ink-2); font-weight: 600; }
   async function flussWaehlen(f) {
     if (f === FLUSS) return;
     FLUSS = f;
-    try {
-      history.replaceState(null, "", f === "NECKAR" ? "#neckar" : location.pathname + location.search);
-    } catch (e) { /* Adresse bleibt, wie sie ist */ }
+    adresseSetzen();
     var warLive = LIVE;
     if (warLive && AKTUELL[f]) renderGauges(AKTUELL[f], true);
     else renderGauges(STAENDE[f], false);
@@ -1269,8 +1389,238 @@ footer strong { color: var(--ink-2); font-weight: 600; }
 
   document.getElementById("btn-5uhr").addEventListener("click", fuenfUhrZeigen);
   document.getElementById("btn-aktuell").addEventListener("click", aktuellAbrufen);
-  document.getElementById("btn-rhein").addEventListener("click", function () { flussWaehlen("RHEIN"); });
-  document.getElementById("btn-neckar").addEventListener("click", function () { flussWaehlen("NECKAR"); });
+  document.getElementById("btn-rhein").addEventListener("click", function () { pegelZeigen("RHEIN"); });
+  document.getElementById("btn-neckar").addEventListener("click", function () { pegelZeigen("NECKAR"); });
+  document.getElementById("btn-eich").addEventListener("click", eichZeigen);
+
+  /* ---------- Reiter: Pegel (Rhein / Neckar) oder Eichschein ---------- */
+
+  function adresseSetzen() {
+    try {
+      history.replaceState(null, "", ANSICHT === "EICH" ? "#eichschein"
+        : FLUSS === "NECKAR" ? "#neckar" : location.pathname + location.search);
+    } catch (e) { /* Adresse bleibt, wie sie ist */ }
+  }
+
+  function pegelZeigen(f) {
+    ANSICHT = "PEGEL";
+    if (f === FLUSS) { knoepfeSetzen(); adresseSetzen(); return; }
+    flussWaehlen(f);
+  }
+
+  function eichZeigen() {
+    ANSICHT = "EICH";
+    knoepfeSetzen();
+    adresseSetzen();
+    eichRendern(true);
+  }
+
+  /* ---------- Eichschein-Rechner ----------
+     Tiefgang eingeben, Tonnen laut Eichschein ablesen – für die Varuna und
+     den Schubleichter. Gerechnet wird mit denselben Eichskalen wie auf der
+     Pegelseite, ab Leerebene und ohne Abzüge. Solange nichts eingegeben
+     wurde, steht der Tiefgang drin, der laut engstem Pegel möglich ist. */
+
+  var EICH_SCHIFFE = [
+    { key: "varuna", name: "GMS Varuna", schein: "Eichschein MAD 1777",
+      leer: LEEREBENE_CM, max: GROESSTE_EINTAUCHUNG_CM, f: tonnen },
+    { key: "sl", name: "SL Somnia", schein: "Eichschein MAD 1904",
+      leer: SL_LEEREBENE_CM, max: SL_GROESSTE_EINTAUCHUNG_CM, f: tonnenSL }
+  ];
+
+  /* "2,88", "2.88", "2,88 m" oder "288" (Zentimeter) → Zentimeter */
+  function tiefgangLesen(text) {
+    var t = String(text).replace(/\s/g, "").replace(/(cm|m)$/i, "").replace(",", ".");
+    if (!/^\d+(\.\d+)?$/.test(t)) return null;
+    var v = parseFloat(t);
+    var cm = Math.round((v > 20 ? v : v * 100) * 10) / 10;
+    return (cm > 0 && cm <= 400) ? cm : null;
+  }
+
+  function tiefgangText(cm) {
+    return Math.abs(cm - Math.round(cm)) < 0.05 ? fmtM(Math.round(cm))
+      : (cm / 100).toFixed(3).replace(".", ",");
+  }
+
+  function fmtT3(t) {
+    return t.toLocaleString("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  }
+
+  /* Zunahme je Zentimeter an dieser Stelle der Eichskala */
+  function jeCm(schiff, cm) {
+    var x = Math.min(Math.max(Math.floor(cm), Math.ceil(schiff.leer)), schiff.max - 1);
+    return schiff.f(x + 1) - schiff.f(x);
+  }
+
+  try {
+    var gemerkt = tiefgangLesen(sessionStorage.getItem("varuna-eich-tiefgang") || "");
+    if (gemerkt != null) { EICH_CM = gemerkt; EICH_SELBST = true; }
+  } catch (e) { /* ohne Speicher geht es genauso */ }
+
+  function eichSetzen(cm, erzwingen) {
+    EICH_CM = cm;
+    EICH_SELBST = true;
+    EICH_UNGUELTIG = false;
+    try { sessionStorage.setItem("varuna-eich-tiefgang", String(cm)); } catch (e) {}
+    eichRendern(erzwingen);
+  }
+
+  function eichRendern(feldSchreiben) {
+    var feld = document.getElementById("eich-tief");
+    if (!feld) return;
+    if (!EICH_SELBST && ENGSTER) EICH_CM = ENGSTER.cm;
+    if (EICH_CM == null) EICH_CM = 260;
+    var cm = EICH_CM;
+
+    if (feldSchreiben || document.activeElement !== feld) feld.value = tiefgangText(cm);
+    feld.setAttribute("aria-invalid", EICH_UNGUELTIG ? "true" : "false");
+    document.getElementById("eich").classList.toggle("ungueltig", EICH_UNGUELTIG);
+
+    /* Was laut Pegel möglich wäre, und der Unterschied dazu */
+    var m = document.getElementById("eich-moeglich");
+    m.textContent = "";
+    if (EICH_UNGUELTIG) {
+      m.appendChild(el("span", "warn", "Bitte den Tiefgang in Metern eingeben, zum Beispiel 2,88."));
+    } else if (ENGSTER) {
+      m.appendChild(document.createTextNode("Laut Pegel möglich: "));
+      m.appendChild(el("b", null, fmtM(ENGSTER.cm) + " m"));
+      m.appendChild(document.createTextNode(" · " + ENGSTER.name + " (" + ENGSTER.fluss + ", " +
+        (ENGSTER.live ? "aktuell" : "5-Uhr-Wert") + ")"));
+      var diff = Math.round((ENGSTER.cm - cm) * 10) / 10;
+      if (diff !== 0) {
+        var knopf = el("button", null, "Übernehmen");
+        knopf.type = "button";
+        knopf.addEventListener("click", function () {
+          EICH_SELBST = false;
+          EICH_UNGUELTIG = false;
+          try { sessionStorage.removeItem("varuna-eich-tiefgang"); } catch (e) {}
+          eichRendern(true);
+        });
+        m.appendChild(knopf);
+        m.appendChild(document.createElement("br"));
+        var betrag = String(Math.abs(diff)).replace(".", ",") + " cm";
+        if (diff > 0) {
+          var teile = EICH_SCHIFFE.filter(function (sch) {
+            return sch.key === "varuna" || ENGSTER.fluss === "Rhein";
+          }).map(function (sch) {
+            var d = sch.f(Math.min(ENGSTER.cm, sch.max)) - sch.f(Math.min(cm, sch.max));
+            return (sch.key === "varuna" ? "Varuna" : "SL") + " − " + fmtT(d) + " t";
+          });
+          m.appendChild(document.createTextNode(betrag + " weniger als möglich: " + teile.join(" · ")));
+        } else {
+          m.appendChild(el("span", "warn", betrag + " tiefer als laut Pegel möglich"));
+        }
+      }
+    }
+
+    /* Je Schiff: Tonnen, Auslastung, Zunahme je cm, Rest bis voll */
+    var karten = document.getElementById("eich-karten");
+    karten.textContent = "";
+    var summe = 0;
+    EICH_SCHIFFE.forEach(function (sch) {
+      var c = Math.min(cm, sch.max);
+      var t = sch.f(c);
+      var tMax = sch.f(sch.max);
+      var anteil = Math.round(t / tMax * 100);
+      summe += t;
+
+      var k = el("div", "eich-karte " + sch.key);
+      var kopf = el("div", "eich-kopf");
+      kopf.appendChild(el("b", null, sch.name));
+      kopf.appendChild(el("span", null, sch.schein));
+      k.appendChild(kopf);
+
+      var zahl = el("div", "eich-zahl", fmtT(t));
+      zahl.appendChild(el("small", null, "t"));
+      k.appendChild(zahl);
+      k.appendChild(el("div", "eich-genau", fmtT3(t) + " t laut Eichschein"));
+
+      var balken = el("div", "eich-balken");
+      balken.setAttribute("role", "img");
+      balken.setAttribute("aria-label", anteil + " Prozent der Tragfähigkeit");
+      var fuell = el("div", "eich-fuell");
+      fuell.style.width = Math.max(0, Math.min(100, t / tMax * 100)) + "%";
+      balken.appendChild(fuell);
+      k.appendChild(balken);
+
+      var skala = el("div", "eich-skala");
+      skala.appendChild(el("span", null, "leer " + tiefgangText(sch.leer) + " m"));
+      skala.appendChild(el("span", "mitte", anteil + " %"));
+      skala.appendChild(el("span", null, "voll " + fmtM(sch.max) + " m"));
+      k.appendChild(skala);
+
+      var details = el("dl", "eich-details");
+      function detail(titel, wert) {
+        var d = el("div");
+        d.appendChild(el("dt", null, titel));
+        d.appendChild(el("dd", null, wert));
+        details.appendChild(d);
+      }
+      detail("je cm", fmtT3(jeCm(sch, c)) + " t");
+      var restCm = Math.round((sch.max - c) * 10) / 10;
+      detail("bis voll", restCm > 0
+        ? fmtT(tMax - t) + " t · " + String(restCm).replace(".", ",") + " cm" : "voll abgeladen");
+      detail("Tragfähigkeit", fmtT(tMax) + " t");
+      k.appendChild(details);
+
+      if (cm > sch.max) {
+        k.appendChild(el("div", "eich-hinweis", "Über der größten Eintauchung – gerechnet mit " + fmtM(sch.max) + " m."));
+      } else if (cm <= sch.leer) {
+        k.appendChild(el("div", "eich-hinweis", "Unter der Leerebene – noch keine Ladung."));
+      }
+      karten.appendChild(k);
+    });
+
+    var s = document.getElementById("eich-summe");
+    s.textContent = "Varuna und SL zusammen";
+    var sb = el("b", null, fmtT(summe) + " t");
+    s.appendChild(sb);
+
+    /* Auszug aus den Eichskalen rund um den eingegebenen Tiefgang */
+    var tab = document.getElementById("eich-tabelle");
+    tab.textContent = "";
+    var kopfZ = el("tr");
+    kopfZ.appendChild(el("th", null, "Tiefgang"));
+    kopfZ.appendChild(el("th", "k-varuna", "Varuna"));
+    kopfZ.appendChild(el("th", "k-sl", "SL"));
+    var thead = el("thead"); thead.appendChild(kopfZ); tab.appendChild(thead);
+    var tbody = el("tbody");
+    var mitte = Math.min(Math.max(Math.round(cm), 64), 330);
+    for (var r = mitte - 5; r <= mitte + 5; r++) {
+      if (r < 64 || r > 330) continue;
+      var tr = el("tr", r === mitte ? "hier" : null);
+      tr.appendChild(el("td", null, fmtM(r) + " m"));
+      EICH_SCHIFFE.forEach(function (sch) {
+        tr.appendChild(el("td", null, r > sch.max ? "—" : fmtT3(sch.f(r))));
+      });
+      tbody.appendChild(tr);
+    }
+    tab.appendChild(tbody);
+  }
+
+  (function () {
+    var feld = document.getElementById("eich-tief");
+    function gelesen() {
+      var cm = tiefgangLesen(feld.value);
+      if (cm == null) { EICH_UNGUELTIG = true; eichRendern(); return; }
+      eichSetzen(cm);
+    }
+    function schritt(d) {
+      var basis = tiefgangLesen(feld.value);
+      if (basis == null) basis = EICH_CM == null ? 260 : EICH_CM;
+      eichSetzen(Math.min(400, Math.max(1, Math.round(basis) + d)), true);
+    }
+    feld.addEventListener("input", gelesen);
+    feld.addEventListener("blur", function () { if (!EICH_UNGUELTIG) eichRendern(true); });
+    feld.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowUp") { e.preventDefault(); schritt(1); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); schritt(-1); }
+      else if (e.key === "Enter") { feld.blur(); }
+    });
+    feld.addEventListener("focus", function () { feld.select(); });
+    document.getElementById("eich-minus").addEventListener("click", function () { schritt(-1); });
+    document.getElementById("eich-plus").addEventListener("click", function () { schritt(1); });
+  })();
 
   /* ---------- diesel ---------- */
 
@@ -1407,6 +1757,8 @@ footer strong { color: var(--ink-2); font-weight: 600; }
   STAENDE.RHEIN = SNAPSHOT.gauges;
   /* Mit …/#neckar in der Adresse startet die Seite gleich auf dem Neckar. */
   if ((location.hash || "").toLowerCase() === "#neckar") FLUSS = "NECKAR";
+  /* … und mit …/#eichschein gleich im Eichschein-Rechner. */
+  if ((location.hash || "").toLowerCase() === "#eichschein") ANSICHT = "EICH";
   renderGauges(STAENDE[FLUSS], false);
   knoepfeSetzen();
   renderRain(SNAPSHOT.rain);

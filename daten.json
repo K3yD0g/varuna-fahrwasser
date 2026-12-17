@@ -1,89 +1,89 @@
 {
  "gauges": {
-  "updatedAt": "2026-12-16T15:49+01:00",
+  "updatedAt": "2026-12-17T11:28+01:00",
   "placeholder": false,
   "items": [
    {
     "id": "MAXAU",
     "name": "Maxau",
     "river": "Rhein",
-    "value": 469,
-    "ts": "2026-12-16T05:00:00+01:00",
+    "value": 450,
+    "ts": "2026-12-17T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 495 → 469 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 469 → 450 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "SPEYER",
     "name": "Speyer",
     "river": "Rhein",
-    "value": 339,
-    "ts": "2026-12-16T05:00:00+01:00",
+    "value": 318,
+    "ts": "2026-12-17T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 351 → 339 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 339 → 318 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "MANNHEIM",
     "name": "Mannheim",
     "river": "Rhein",
-    "value": 269,
-    "ts": "2026-12-16T05:00:00+01:00",
+    "value": 247,
+    "ts": "2026-12-17T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 277 → 269 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 269 → 247 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "WORMS",
     "name": "Worms",
     "river": "Rhein",
-    "value": 174,
-    "ts": "2026-12-16T05:00:00+01:00",
+    "value": 153,
+    "ts": "2026-12-17T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 182 → 174 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 174 → 153 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "MAINZ",
     "name": "Mainz",
     "river": "Rhein",
-    "value": 287,
-    "ts": "2026-12-16T05:00:00+01:00",
+    "value": 278,
+    "ts": "2026-12-17T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 294 → 287 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 287 → 278 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "OESTRICH",
     "name": "Oestrich",
     "river": "Rhein",
-    "value": 183,
-    "ts": "2026-12-16T05:00:00+01:00",
+    "value": 178,
+    "ts": "2026-12-17T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 190 → 183 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 183 → 178 cm seit gestern",
     "placeholder": false
    },
    {
     "id": "KAUB",
     "name": "Kaub",
     "river": "Rhein",
-    "value": 199,
-    "ts": "2026-12-16T05:00:00+01:00",
+    "value": 195,
+    "ts": "2026-12-17T05:00:00+01:00",
     "state": "normal",
     "trend": "falling",
-    "trendNote": "5-Uhr-Werte: 213 → 199 cm seit gestern",
+    "trendNote": "5-Uhr-Werte: 199 → 195 cm seit gestern",
     "placeholder": false
    }
   ]
  },
  "rain": {
-  "updatedAt": "2026-12-16T15:49+01:00",
+  "updatedAt": "2026-12-17T11:28+01:00",
   "placeholder": false,
   "areas": [
    {
@@ -92,10 +92,10 @@
      0,
      0,
      0,
+     1,
+     5,
      0,
-     2,
-     3,
-     3
+     0
     ]
    },
    {
@@ -103,10 +103,10 @@
     "mm": [
      0,
      0,
-     0,
-     6,
+     9,
      5,
-     2,
+     1,
+     3,
      0
     ]
    },
@@ -115,29 +115,25 @@
     "mm": [
      0,
      0,
-     0,
-     2,
      4,
+     2,
      1,
-     3
+     0,
+     0
     ]
    }
   ]
  },
  "diesel": {
-  "updatedAt": "2026-12-16T15:49+01:00",
+  "updatedAt": "2026-12-17T11:28+01:00",
   "placeholder": false,
-  "estimate": 93.7,
-  "low": 86,
-  "high": 101,
-  "marketDate": "2026-12-16",
-  "heizoelUsdGal": 3.171,
+  "estimate": 98.3,
+  "low": 91,
+  "high": 106,
+  "marketDate": "2026-12-17",
+  "heizoelUsdGal": 3.3095,
   "eurUsd": 1.0704,
   "history": [
-   {
-    "d": "2026-10-14",
-    "v": 144.9
-   },
    {
     "d": "2026-10-15",
     "v": 142.4
@@ -312,7 +308,11 @@
    },
    {
     "d": "2026-12-16",
-    "v": 93.7
+    "v": 95.5
+   },
+   {
+    "d": "2026-12-17",
+    "v": 98.3
    }
   ],
   "model": {

@@ -310,7 +310,7 @@ h1 {
 }
 .eich-einheit { font-family: var(--f-mono); font-size: 14px; color: var(--ink-3); margin-left: 4px; }
 #eich.ungueltig .eich-feld { border-color: var(--signal); }
-#eich.ungueltig .eich-karten, #eich.ungueltig .eich-summe, #eich.ungueltig .eich-tab-wrap { opacity: .35; }
+#eich.ungueltig .eich-karten, #eich.ungueltig .eich-tab-wrap { opacity: .35; }
 .eich-moeglich { font-size: 14px; color: var(--ink-2); line-height: 1.5; flex: 1 1 260px; }
 .eich-moeglich b { color: var(--ink); font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
 .eich-moeglich .warn { color: var(--signal); font-weight: 600; }
@@ -327,6 +327,7 @@ h1 {
 }
 .eich-karte.varuna { --c: var(--ladung); }
 .eich-karte.sl { --c: var(--sl); }
+.eich-karte.somnia { --c: var(--ink-2); }
 .eich-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .eich-kopf b { font-family: var(--f-display); font-size: 18px; font-weight: 600; }
 .eich-kopf span { font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
@@ -346,7 +347,7 @@ h1 {
 .eich-details dt { font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 .eich-details dd { margin: 0; font-family: var(--f-mono); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .eich-hinweis { margin-top: 10px; font-size: 13px; color: var(--signal); }
-.eich-summe { margin-top: 14px; font-family: var(--f-mono); font-size: 14px; color: var(--ink-2); text-align: right; }
+.eich-summe { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 14px; color: var(--ink-2); text-align: right; padding-bottom: 6px; }
 .eich-summe b { color: var(--ink); font-size: 20px; font-variant-numeric: tabular-nums; margin-left: 8px; }
 .eich-tab-wrap { margin-top: 22px; }
 .eich-tab-wrap p { margin: 0 0 6px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
@@ -355,6 +356,7 @@ h1 {
 .eich-tabelle th:first-child, .eich-tabelle td:first-child { text-align: left; }
 .eich-tabelle th.k-varuna { color: var(--ladung); }
 .eich-tabelle th.k-sl { color: var(--sl); }
+.eich-tabelle th.k-somnia { color: var(--ink-2); }
 .eich-tabelle td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--line-soft); color: var(--ink-2); }
 .eich-tabelle tr.hier td { background: var(--panel-2); color: var(--ink); font-weight: 600; }
 .eich-tabelle tr.hier td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
@@ -755,7 +757,7 @@ footer strong { color: var(--ink-2); font-weight: 600; }
         <b class="verdict-zahl v-ladung" id="verdict-t">&ndash;</b>
       </div>
       <div class="verdict-feld" id="verdict-sl-feld">
-        <span class="verdict-label">Ladung SL</span>
+        <span class="verdict-label" id="verdict-sl-label">Ladung SL</span>
         <b class="verdict-zahl v-sl" id="verdict-sl">&ndash;</b>
       </div>
     </div>
@@ -792,7 +794,6 @@ footer strong { color: var(--ink-2); font-weight: 600; }
         <div class="eich-moeglich" id="eich-moeglich"></div>
       </div>
       <div class="eich-karten" id="eich-karten" aria-live="polite"></div>
-      <div class="eich-summe" id="eich-summe"></div>
       <div class="eich-tab-wrap">
         <p>Auszug aus den Eichscheinen &middot; Tonnen ab Leerebene</p>
         <table class="eich-tabelle" id="eich-tabelle"></table>
@@ -909,14 +910,25 @@ footer strong { color: var(--ink-2); font-weight: 600; }
     return null;
   }
 
-  /* Schubleichter (SL) Somnia, Eichschein MAD 1904.
-     Stützstellen je 10 cm Eintauchung, Verdrängung ab Leerebene in m³
-     (= Tonnen Süßwasser). Dazwischen wächst sie laut Eichschein linear,
-     die Zwischenwerte treffen die Tabelle deshalb exakt.
-     Leerebene 63,6 cm, größte Eintauchung 324 cm = 1701,657 t. */
-  var SL_LEEREBENE_CM = 63.6;
-  var SL_GROESSTE_EINTAUCHUNG_CM = 324;
-  var SL_EICHSKALA = [
+  /* Schubleichter. Stützstellen je 10 cm Eintauchung, Verdrängung ab
+     Leerebene in m³ (= Tonnen Süßwasser). Dazwischen wächst sie laut
+     Eichschein linear, die Zwischenwerte treffen die Tabellen deshalb exakt.
+     Erster Eintrag = Leerebene, letzter = größte Eintauchung. */
+
+  /* SL Elly, Eichschein MAD 1898: Leerebene 68,2 cm, größte Eintauchung
+     347 cm = 2265,550 t. */
+  var ELLY_EICHSKALA = [
+    [68.2, 0], [69, 6.051], [70, 13.615], [80, 89.635], [90, 166.275], [100, 243.515],
+    [110, 321.325], [120, 399.695], [130, 478.585], [140, 557.985], [150, 637.845],
+    [160, 718.115], [170, 798.765], [180, 879.735], [190, 960.985], [200, 1042.495],
+    [210, 1124.245], [220, 1206.235], [230, 1288.445], [240, 1370.875], [250, 1453.515],
+    [260, 1536.355], [270, 1619.385], [280, 1702.605], [290, 1786.015], [300, 1869.605],
+    [310, 1953.485], [320, 2037.635], [330, 2121.925], [340, 2206.365], [347, 2265.550]
+  ];
+
+  /* SL Somnia, Eichschein MAD 1904: Leerebene 63,6 cm, größte Eintauchung
+     324 cm = 1701,657 t. Nur noch im Eichschein-Rechner, an letzter Stelle. */
+  var SOMNIA_EICHSKALA = [
     [63.6, 0], [64, 2.555], [70, 40.883], [80, 105.323], [90, 169.933], [100, 234.673],
     [110, 299.533], [120, 364.503], [130, 429.573], [140, 494.713], [150, 559.903],
     [160, 625.143], [170, 690.423], [180, 755.753], [190, 821.123], [200, 886.543],
@@ -925,17 +937,27 @@ footer strong { color: var(--ink-2); font-weight: 600; }
     [310, 1609.133], [320, 1675.193], [324, 1701.657]
   ];
 
-  function tonnenSL(cm) {
-    if (cm == null || cm <= SL_LEEREBENE_CM) return 0;
-    if (cm >= SL_GROESSTE_EINTAUCHUNG_CM) return SL_EICHSKALA[SL_EICHSKALA.length - 1][1];
-    for (var i = 1; i < SL_EICHSKALA.length; i++) {
-      if (cm <= SL_EICHSKALA[i][0]) {
-        var a = SL_EICHSKALA[i - 1], b = SL_EICHSKALA[i];
+  function ausSkala(skala, cm) {
+    var letzter = skala[skala.length - 1];
+    if (cm == null || cm <= skala[0][0]) return 0;
+    if (cm >= letzter[0]) return letzter[1];
+    for (var i = 1; i < skala.length; i++) {
+      if (cm <= skala[i][0]) {
+        var a = skala[i - 1], b = skala[i];
         return a[1] + (b[1] - a[1]) * (cm - a[0]) / (b[0] - a[0]);
       }
     }
     return null;
   }
+  function tonnenElly(cm) { return ausSkala(ELLY_EICHSKALA, cm); }
+  function tonnenSomnia(cm) { return ausSkala(SOMNIA_EICHSKALA, cm); }
+
+  /* Der Schubleichter der Übersichten (Zeile „SL“ auf der Rhein-Seite und
+     in der Kopfbox) ist die Elly. */
+  var SL_NAME = "Elly";
+  var SL_LEEREBENE_CM = ELLY_EICHSKALA[0][0];
+  var SL_GROESSTE_EINTAUCHUNG_CM = ELLY_EICHSKALA[ELLY_EICHSKALA.length - 1][0];
+  function tonnenSL(cm) { return tonnenElly(cm); }
 
   function fmtT(t) {
     return Math.round(t).toLocaleString("de-DE");
@@ -1089,7 +1111,7 @@ footer strong { color: var(--ink-2); font-weight: 600; }
           slCell.appendChild(document.createTextNode(fmtT(tonnenSL(abCm))));
           slCell.appendChild(el("small", null, "t"));
         }
-        slCell.title = "Schubleichter Somnia bei gleicher Abladetiefe, höchstens " +
+        slCell.title = "Schubleichter " + SL_NAME + " bei gleicher Abladetiefe, höchstens " +
           fmtM(SL_GROESSTE_EINTAUCHUNG_CM) + " m";
         unter.appendChild(slCell);
       }
@@ -1097,8 +1119,14 @@ footer strong { color: var(--ink-2); font-weight: 600; }
       if (abCm != null && abCm >= maxCm) {
         unter.appendChild(el("div", "gauge-voll", neckar ? "Neckar-Maximum" : "voll abgeladen"));
       }
-      if (!neckar && abCm != null && abCm >= SL_GROESSTE_EINTAUCHUNG_CM) {
-        unter.appendChild(el("div", "gauge-voll sl", "SL voll abgeladen"));
+      /* Der SL kann tiefer gehen als die Varuna: dann dazuschreiben, mit
+         welchem Tiefgang seine Tonnen gerechnet sind. */
+      if (!neckar && abCm != null) {
+        if (abCm >= SL_GROESSTE_EINTAUCHUNG_CM) {
+          unter.appendChild(el("div", "gauge-voll sl", "SL voll " + fmtM(SL_GROESSTE_EINTAUCHUNG_CM) + " m"));
+        } else if (abCm > maxCm) {
+          unter.appendChild(el("div", "gauge-voll sl", "SL bei " + fmtM(abCm) + " m"));
+        }
       }
       row.appendChild(unter);
 
@@ -1199,6 +1227,8 @@ footer strong { color: var(--ink-2); font-weight: 600; }
     wertSetzen("verdict-tief", fmtM(Math.min(cm, maxCm)), "m");
     wertSetzen("verdict-t", fmtT(tonnen(Math.min(cm, maxCm))), "t");
     wertSetzen("verdict-sl", fmtT(tonnenSL(cm)), "t");
+    document.getElementById("verdict-sl-label").textContent = cm > maxCm
+      ? "Ladung SL · " + fmtM(Math.min(cm, SL_GROESSTE_EINTAUCHUNG_CM)) + " m" : "Ladung SL";
     document.getElementById("verdict-tief-label").textContent =
       voll ? (neckar ? "Tiefgang · Neckar-Max." : "Tiefgang · voll") : "Tiefgang";
 
@@ -1416,16 +1446,18 @@ footer strong { color: var(--ink-2); font-weight: 600; }
   }
 
   /* ---------- Eichschein-Rechner ----------
-     Tiefgang eingeben, Tonnen laut Eichschein ablesen – für die Varuna und
-     den Schubleichter. Gerechnet wird mit denselben Eichskalen wie auf der
+     Tiefgang eingeben, Tonnen laut Eichschein ablesen – für die Varuna,
+     den Schubleichter Elly und zuletzt die Somnia. Gerechnet wird mit denselben Eichskalen wie auf der
      Pegelseite, ab Leerebene und ohne Abzüge. Solange nichts eingegeben
      wurde, steht der Tiefgang drin, der laut engstem Pegel möglich ist. */
 
   var EICH_SCHIFFE = [
-    { key: "varuna", name: "GMS Varuna", schein: "Eichschein MAD 1777",
+    { key: "varuna", kurz: "Varuna", name: "GMS Varuna", schein: "Eichschein MAD 1777",
       leer: LEEREBENE_CM, max: GROESSTE_EINTAUCHUNG_CM, f: tonnen },
-    { key: "sl", name: "SL Somnia", schein: "Eichschein MAD 1904",
-      leer: SL_LEEREBENE_CM, max: SL_GROESSTE_EINTAUCHUNG_CM, f: tonnenSL }
+    { key: "sl", kurz: "Elly", name: "SL Elly", schein: "Eichschein MAD 1898",
+      leer: ELLY_EICHSKALA[0][0], max: ELLY_EICHSKALA[ELLY_EICHSKALA.length - 1][0], f: tonnenElly },
+    { key: "somnia", kurz: "Somnia", name: "SL Somnia", schein: "Eichschein MAD 1904",
+      leer: SOMNIA_EICHSKALA[0][0], max: SOMNIA_EICHSKALA[SOMNIA_EICHSKALA.length - 1][0], f: tonnenSomnia }
   ];
 
   /* "2,88", "2.88", "2,88 m" oder "288" (Zentimeter) → Zentimeter */
@@ -1501,10 +1533,10 @@ footer strong { color: var(--ink-2); font-weight: 600; }
         var betrag = String(Math.abs(diff)).replace(".", ",") + " cm";
         if (diff > 0) {
           var teile = EICH_SCHIFFE.filter(function (sch) {
-            return sch.key === "varuna" || ENGSTER.fluss === "Rhein";
+            return sch.key === "varuna" || (sch.key === "sl" && ENGSTER.fluss === "Rhein");
           }).map(function (sch) {
             var d = sch.f(Math.min(ENGSTER.cm, sch.max)) - sch.f(Math.min(cm, sch.max));
-            return (sch.key === "varuna" ? "Varuna" : "SL") + " − " + fmtT(d) + " t";
+            return sch.kurz + " − " + fmtT(d) + " t";
           });
           m.appendChild(document.createTextNode(betrag + " weniger als möglich: " + teile.join(" · ")));
         } else {
@@ -1522,7 +1554,7 @@ footer strong { color: var(--ink-2); font-weight: 600; }
       var t = sch.f(c);
       var tMax = sch.f(sch.max);
       var anteil = Math.round(t / tMax * 100);
-      summe += t;
+      if (sch.key !== "somnia") summe += t;
 
       var k = el("div", "eich-karte " + sch.key);
       var kopf = el("div", "eich-kopf");
@@ -1569,25 +1601,28 @@ footer strong { color: var(--ink-2); font-weight: 600; }
         k.appendChild(el("div", "eich-hinweis", "Unter der Leerebene – noch keine Ladung."));
       }
       karten.appendChild(k);
-    });
 
-    var s = document.getElementById("eich-summe");
-    s.textContent = "Varuna und SL zusammen";
-    var sb = el("b", null, fmtT(summe) + " t");
-    s.appendChild(sb);
+      /* Summe des Verbands direkt unter Varuna und Elly, die Somnia danach */
+      if (sch.key === "sl") {
+        var sum = el("div", "eich-summe", "Varuna und Elly zusammen");
+        sum.appendChild(el("b", null, fmtT(summe) + " t"));
+        karten.appendChild(sum);
+      }
+    });
 
     /* Auszug aus den Eichskalen rund um den eingegebenen Tiefgang */
     var tab = document.getElementById("eich-tabelle");
     tab.textContent = "";
     var kopfZ = el("tr");
     kopfZ.appendChild(el("th", null, "Tiefgang"));
-    kopfZ.appendChild(el("th", "k-varuna", "Varuna"));
-    kopfZ.appendChild(el("th", "k-sl", "SL"));
+    EICH_SCHIFFE.forEach(function (sch) {
+      kopfZ.appendChild(el("th", "k-" + sch.key, sch.kurz));
+    });
     var thead = el("thead"); thead.appendChild(kopfZ); tab.appendChild(thead);
     var tbody = el("tbody");
-    var mitte = Math.min(Math.max(Math.round(cm), 64), 330);
+    var mitte = Math.min(Math.max(Math.round(cm), 64), 347);
     for (var r = mitte - 5; r <= mitte + 5; r++) {
-      if (r < 64 || r > 330) continue;
+      if (r < 64 || r > 347) continue;
       var tr = el("tr", r === mitte ? "hier" : null);
       tr.appendChild(el("td", null, fmtM(r) + " m"));
       EICH_SCHIFFE.forEach(function (sch) {
